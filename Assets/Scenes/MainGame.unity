@@ -519,7 +519,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 686257945}
   m_HandleRect: {fileID: 686257944}
   m_Direction: 2
-  m_Value: 1
+  m_Value: 1.0000004
   m_Size: 0.44333333
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -625,6 +625,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2656ad0cd2c1bc841998070488201484, type: 2}
   - {fileID: 11400000, guid: c64f86e9958ba0f4eb15cfd339a75ccb, type: 2}
   - {fileID: 11400000, guid: 7e2cbd58dd7be894191921ca08806e53, type: 2}
+  - {fileID: 11400000, guid: d8f32fd5476346f488aae466ca13c4cd, type: 2}
   availableCards:
   - rid: 5687588189429301249
   - rid: 5687588189429301250
@@ -4527,7 +4528,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 777810736}
   m_HandleRect: {fileID: 777810735}
   m_Direction: 2
-  m_Value: 1
+  m_Value: 1.0000002
   m_Size: 0.44333333
   m_NumberOfSteps: 0
   m_OnValueChanged:

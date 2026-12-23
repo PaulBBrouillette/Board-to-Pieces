@@ -17,6 +17,7 @@ public class PieceData : ScriptableObject {
     public List<int> dice = new List<int>(); // A list of dice, with the ints being the number of sides of each die
     public string id; // Unique identifier for this piece type
     public Rank rank;
+    public bool hasInitCards;
     [SerializeReference, SubclassSelector]
     public List<Card> initCards;
     public bool hasRewardCards; // If true, then this piece will get a card(s) on every rewardCardRound turns

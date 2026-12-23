@@ -17,18 +17,43 @@ MonoBehaviour:
   mapIcon: {fileID: 21300000, guid: b9932b66970081c4ba0df62346734d55, type: 3}
   costMultiplier: 1
   mvRgMultiplier: 0.45
-  healthMultiplier: 0.75
+  healthMultiplier: 0.45
   shopDescription: Lowly and weak, yet cheap and fibrous. In a world obsessed with
     fibre, go with the maize, man. (Say that again)
-  initMaxHealth: 18
+  initMaxHealth: 2
   moveRange: 7
   dice: 05000000
   id: 
   rank: 0
-  initCards: []
+  initCards:
+  - rid: 2022795016870297608
   hasRewardCards: 0
   rewardCardRound: 0
   rewardCards: []
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 2022795016870297608
+      type: {class: Killer, ns: , asm: Assembly-CSharp}
+      data:
+        cardName: Killer
+        targetType: 0
+        cardType: 4
+        tickType: 1
+        turnDuration: 1
+        doesTicks: 1
+        id: 
+        shopIcon: {fileID: 0}
+        cost: 0
+        costMultiplier: 2.4
+        effectAmount: 5
+        rank: 1
+        description: Choose 1 piece. If it is destroyed, it first deals 5 damage
+          to the other piece. Lasts 3 battles.
+        associatedPiece: {fileID: 0}
+        associatedTile: {fileID: 0}
+        associatedPlayer: {fileID: 0}
+        associatedTeam: 0
+        code: 

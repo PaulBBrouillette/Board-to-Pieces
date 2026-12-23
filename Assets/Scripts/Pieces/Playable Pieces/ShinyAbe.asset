@@ -24,10 +24,33 @@ MonoBehaviour:
   dice: 0300000006000000
   id: 
   rank: 0
-  initCards: []
+  initCards:
+  - rid: 2022795016870297601
   hasRewardCards: 0
   rewardCardRound: 0
   rewardCards: []
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 2022795016870297601
+      type: {class: UltraDeathDealer3000, ns: , asm: Assembly-CSharp}
+      data:
+        cardName: Ultra Death Dealer 3000
+        targetType: 0
+        cardType: 2
+        tickType: 1
+        turnDuration: 2
+        doesTicks: 1
+        id: 
+        shopIcon: {fileID: 0}
+        cost: 0
+        costMultiplier: 1.6
+        effectAmount: 1.1
+        rank: 0
+        description: <color=#F3A738>Choose 1 piece</color> and boost its dice rolls
+          by <color=#84B082>1.1</color> for <color=#F3A738>3 turns</color>.
+        associatedPiece: {fileID: 0}
+        associatedTile: {fileID: 0}
+        associatedPlayer: {fileID: 0}
+        associatedTeam: 0
+        code: 

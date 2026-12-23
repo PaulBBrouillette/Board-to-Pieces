@@ -93,7 +93,9 @@ public class StockHoverHandler : MonoBehaviour, IPointerEnterHandler, IPointerEx
         else {
             str += "\n\nEffects:";
             foreach (Card card in imbuedCards) {
-                str += "\n" + card.cardName;
+                if (card.cardName != null) {
+                    str += "\n" + card.cardName;
+                }
             }
             return str;
         }

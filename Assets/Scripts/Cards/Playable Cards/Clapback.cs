@@ -2,10 +2,10 @@ using System;
 using UnityEngine;
 
 [Serializable]
-public class Killer : Card
+public class Clapback : Card
 {
     public override void Initialize() {
-        cardName = "Killer";
+        cardName = "Clapback";
         cardType = CardType.BattleEnd;
         targetType = TargetType.Piece;
         rank = Rank.Two;

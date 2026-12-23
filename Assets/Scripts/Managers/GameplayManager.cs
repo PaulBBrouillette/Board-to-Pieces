@@ -519,7 +519,7 @@ public class GameplayManager : MonoBehaviour {
 
         // Init imbued cards
         Debug.Log("Init card");
-        if (p.data.initCards != null && p.data.initCards.Count > 0) {
+        if (p.data.hasInitCards && p.data.initCards != null && p.data.initCards.Count > 0) {
             foreach (Card card in p.data.initCards) {
                 card.Initialize(); 
                 card.PlayCard(currentPlayerScript, null, p, null, null, null);

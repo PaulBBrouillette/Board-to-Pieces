@@ -79,7 +79,9 @@ public class ShopIconHoverHandler : MonoBehaviour, IPointerEnterHandler, IPointe
         }
         s += "\n\nInit Cards:";
         foreach (var card in icon.pData.initCards) {
-            s += $"\n{card.cardName}";
+            if (card.cardName != null) {
+                s += $"\n{card.cardName}";
+            }
         }
         return s;
     }
@@ -90,5 +92,4 @@ public class ShopIconHoverHandler : MonoBehaviour, IPointerEnterHandler, IPointe
         s += $"Max Health: {icon.pData.initMaxHealth}";
         return s;
     }
-    
 }
