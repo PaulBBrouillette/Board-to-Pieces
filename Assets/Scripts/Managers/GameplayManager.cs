@@ -1345,40 +1345,39 @@ public class GameplayManager : MonoBehaviour {
         // Pieces
         foreach (PieceData piece in availablePieces) {
             ShopIcon icon = Instantiate(shopIcon);
-
+            icon.type = ShopIconType.Piece;
             piece.cost = Mathf.CeilToInt(piece.costMultiplier * basePrice);
             piece.moveRange = Mathf.CeilToInt(piece.mvRgMultiplier * baseMoveRange);
             piece.initMaxHealth = Mathf.CeilToInt(piece.healthMultiplier * initAvgTiles);
 
             icon.transform.SetParent(shopPanel.transform);
             icon.GetComponent<Image>().sprite = piece.mapIcon;
-            icon.pData = piece;
+            icon.pieceData = piece;
             
             Button buttonComponent = icon.GetComponent<Button>();
             if (buttonComponent != null) {
                 buttonComponent.onClick.AddListener(() => BuyItemFromShop(piece));
             }
         }
-        /*
+        
         // Cards
-        foreach (CardRoot card in availableCards) {
+        foreach (Card card in availableCards) {
             card.Initialize();
-            
-            GameObject button = Instantiate(shopItem);
 
-            card.cost = Mathf.CeilToInt(card.costMultiplier * basePrice);
-
-            button.transform.SetParent(shopPanel.transform);
-            TMP_Text tmpText = button.GetComponentInChildren<TMP_Text>();
-            if (tmpText != null) {
-                tmpText.text = card.cardName + " $" + card.cost;
+            ShopIcon icon = Instantiate(shopIcon);
+            icon.type = ShopIconType.Card;
+            icon.cardData = card;
+            icon.transform.SetParent(shopPanel.transform);
+            if (card.shopIcon != null) {
+                icon.GetComponent<Image>().sprite = card.shopIcon;
             }
-            Button buttonComponent = button.GetComponent<Button>();
+            card.cost = Mathf.CeilToInt(card.costMultiplier * basePrice);
+            Button buttonComponent = icon.GetComponent<Button>();
             if (buttonComponent != null) {
                 buttonComponent.onClick.AddListener(() => BuyItemFromShop(card));
             }
         }
-        */
+        
     }
 
     /// <summary>
@@ -1487,7 +1486,18 @@ public class GameplayManager : MonoBehaviour {
         else {
             Debug.Log("Card");
             selectedCardToBuy = (Card)data;
-            int cost = selectedCardToBuy.cost;
+            int index = availableCards.IndexOf(selectedCardToBuy);
+            Card c = availableCards[index];
+            Debug.Log(c.cardName);
+            Sprite sprite = selectedCardToBuy.shopIcon;
+            if (sprite == null) {
+                Debug.Log("Sprite is null");
+            }
+            else {
+                Debug.Log("Sprite is not null");
+            }
+                //int i = availableCards.Find(selectedCardToBuy);
+                int cost = selectedCardToBuy.cost;
             if (currentPlayerScript.money - cost < 0) {
                 Debug.Log("Not enough moolah!");
                 return;
@@ -1499,6 +1509,7 @@ public class GameplayManager : MonoBehaviour {
             CardDisplay pc = newItem.GetComponent<CardDisplay>();
             if (pc != null) {
                 pc.Initialize(selectedCardToBuy);
+                
             }
             newItem.transform.SetParent(playerCardStockContent, false);
         }

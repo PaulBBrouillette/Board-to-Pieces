@@ -103,6 +103,7 @@ public class StockHoverHandler : MonoBehaviour, IPointerEnterHandler, IPointerEx
 
     string BuildTooltipText(CardDisplay card) {
         string s = "";
+        s += card.data.cardName + "\n\n";
         s += card.data.description;
         return s;
     }

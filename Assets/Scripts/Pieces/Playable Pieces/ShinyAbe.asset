@@ -24,6 +24,7 @@ MonoBehaviour:
   dice: 0300000006000000
   id: 
   rank: 0
+  hasInitCards: 1
   initCards:
   - rid: 2022795016870297601
   hasRewardCards: 0
@@ -39,7 +40,7 @@ MonoBehaviour:
         targetType: 0
         cardType: 2
         tickType: 1
-        turnDuration: 2
+        turnDuration: 3
         doesTicks: 1
         id: 
         shopIcon: {fileID: 0}

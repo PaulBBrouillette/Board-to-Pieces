@@ -17,12 +17,9 @@ public enum CardType {
 [Serializable]
 public abstract class Card {
     public string cardName;
-    //public CardContext context;
     public TargetType targetType;
     public CardType cardType;
     public TickType tickType;
-    //[SerializeReference]
-    //public List<StatusEffect> effects = new List<StatusEffect>();
     public int turnDuration = -1; // If imbued, how many turns the effect will last. If it will last forever, then it is -1
     public bool doesTicks = true; // If false, then this card will not tick down and last forever until the piece or team is destroyed. Essentially has an infinite turn duration
     public string id; // Unique identifier for this card for purposes of referencing it

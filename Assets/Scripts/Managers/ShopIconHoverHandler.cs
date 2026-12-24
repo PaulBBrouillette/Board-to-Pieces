@@ -66,19 +66,27 @@ public class ShopIconHoverHandler : MonoBehaviour, IPointerEnterHandler, IPointe
     }
 
     string BuildTooltipText(ShopIcon icon) {
-        string s = icon.pData.pieceName;
-        s += $"\n\n{icon.pData.shopDescription}";
-        s = BuildStats(s);
-        s = BuildCards(s);
-        return s;
+        string s = "";
+        if (icon.type == ShopIconType.Piece) {
+            s = icon.pieceData.pieceName;
+            s += $"\n\n{icon.pieceData.shopDescription}";
+            s = BuildStats(s);
+            s = BuildCards(s);
+        }
+        else if (icon.type == ShopIconType.Card) {
+            s = icon.cardData.cardName;
+            s += $"\nPrice: {icon.cardData.cost}";
+            s += $"\n\n{icon.cardData.description}";
+        }
+            return s;
     }
 
     string BuildCards(string s) {
-        if (icon.pData.initCards.Count == 0) {
+        if (icon.pieceData.initCards.Count == 0) {
             return s;
         }
         s += "\n\nInit Cards:";
-        foreach (var card in icon.pData.initCards) {
+        foreach (var card in icon.pieceData.initCards) {
             if (card.cardName != null) {
                 s += $"\n{card.cardName}";
             }
@@ -87,9 +95,9 @@ public class ShopIconHoverHandler : MonoBehaviour, IPointerEnterHandler, IPointe
     }
 
     string BuildStats(string s) {
-        s += $"\n\nCost: {icon.pData.cost}\n";
-        s += $"Move Range: {icon.pData.moveRange}\n";
-        s += $"Max Health: {icon.pData.initMaxHealth}";
+        s += $"\n\nCost: {icon.pieceData.cost}\n";
+        s += $"Move Range: {icon.pieceData.moveRange}\n";
+        s += $"Max Health: {icon.pieceData.initMaxHealth}";
         return s;
     }
 }

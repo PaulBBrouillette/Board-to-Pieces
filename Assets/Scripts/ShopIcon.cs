@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
+public enum ShopIconType { Card, Piece };
 public class ShopIcon : MonoBehaviour {
     private float initMaxAngle = 15f;
     private float initSwingDuration = .5f;
@@ -10,7 +11,9 @@ public class ShopIcon : MonoBehaviour {
     [SerializeField] private float maxWaitInterval = 2.5f;
     [SerializeField] private AnimationCurve swingaling;
     private Coroutine swingCoroutine;
-    public PieceData pData;
+    public PieceData pieceData;
+    public Card cardData;
+    public ShopIconType type;
 
     private void OnEnable() {
         swingCoroutine = StartCoroutine(SwingLoop());
