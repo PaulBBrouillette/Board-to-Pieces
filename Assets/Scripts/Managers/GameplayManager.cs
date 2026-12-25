@@ -1377,7 +1377,6 @@ public class GameplayManager : MonoBehaviour {
                 buttonComponent.onClick.AddListener(() => BuyItemFromShop(card));
             }
         }
-        
     }
 
     /// <summary>
@@ -1486,18 +1485,7 @@ public class GameplayManager : MonoBehaviour {
         else {
             Debug.Log("Card");
             selectedCardToBuy = (Card)data;
-            int index = availableCards.IndexOf(selectedCardToBuy);
-            Card c = availableCards[index];
-            Debug.Log(c.cardName);
-            Sprite sprite = selectedCardToBuy.shopIcon;
-            if (sprite == null) {
-                Debug.Log("Sprite is null");
-            }
-            else {
-                Debug.Log("Sprite is not null");
-            }
-                //int i = availableCards.Find(selectedCardToBuy);
-                int cost = selectedCardToBuy.cost;
+            int cost = selectedCardToBuy.cost;
             if (currentPlayerScript.money - cost < 0) {
                 Debug.Log("Not enough moolah!");
                 return;

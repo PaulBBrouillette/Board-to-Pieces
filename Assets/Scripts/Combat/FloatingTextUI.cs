@@ -4,8 +4,8 @@ using TMPro;
 
 public class FloatingTextUI : MonoBehaviour {
     [SerializeField] private TMP_Text textComponent;
-    [SerializeField] private float floatSpeed = 60f;
-    [SerializeField] private float duration = 1.0f; 
+    private float floatSpeed = 50f;
+    private float duration = .5f;
 
     public IEnumerator Float(string message, Color color) {
         textComponent = GetComponent<TMP_Text>();
@@ -17,13 +17,16 @@ public class FloatingTextUI : MonoBehaviour {
         float elapsed = 0f;
 
         while (elapsed < duration) {
-            rect.anchoredPosition += Vector2.up * floatSpeed * Time.deltaTime;
+            elapsed += Time.unscaledDeltaTime;
+
+            rect.anchoredPosition += Vector2.up * floatSpeed * Time.unscaledDeltaTime;
+
             float alpha = Mathf.Lerp(1f, 0f, elapsed / duration);
             textComponent.color = new Color(originalColor.r, originalColor.g, originalColor.b, alpha);
-            elapsed += Time.deltaTime;
+
             yield return null;
         }
-
+        Debug.Log("FLOAT STOP");
         Destroy(gameObject);
     }
 }

@@ -1,16 +1,15 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class DiceUI : MonoBehaviour {
     [SerializeField] private Sprite[] diceFaces;
-    [SerializeField] private float rollDuration = 0.3f;
-    [SerializeField] private float faceChangeSpeed = 0.1f;
-    [SerializeField] private float aftRollStop = 0.5f;
-    [SerializeField] private float effectStop = 0.75f;
+    [SerializeField] private float rollDuration = 0.025f;
+    [SerializeField] private float faceChangeSpeed = 0.05f;
+    [SerializeField] private float aftRollStop = 0.25f;
+    [SerializeField] private float effectStop = 0.15f;
     [SerializeField] private float flySpeed = 1500f; // Speed at which it flies to the target
     [SerializeField] private GameObject floatingText;
     int max;
@@ -51,13 +50,13 @@ public class DiceUI : MonoBehaviour {
                 index = Mathf.CeilToInt(original *= effect.multiplier);
                 if (effects.Count - 1 == listIndex) {
                     image.sprite = diceFaces[(int)final];
-                    yield return new WaitForSeconds(effectStop);
                 }
                 else {
                     image.sprite = diceFaces[index];
                 }
                 listIndex++;
             }
+            yield return new WaitForSeconds(.35f);
         }
         
         while (targetRect != null && Vector3.Distance(rectTransform.position, targetRect.position) > 5f) {

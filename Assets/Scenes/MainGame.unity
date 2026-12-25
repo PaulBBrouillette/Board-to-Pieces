@@ -1192,7 +1192,6 @@ GameObject:
   - component: {fileID: 413510614}
   - component: {fileID: 413510613}
   - component: {fileID: 413510612}
-  - component: {fileID: 413510615}
   - component: {fileID: 413510616}
   m_Layer: 5
   m_Name: Card Stock
@@ -1291,18 +1290,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 413510610}
   m_CullTransparentMesh: 1
---- !u!114 &413510615
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 413510610}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93d3e27fe19fe974c8ee77184165285e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &413510616
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1915,7 +1902,6 @@ GameObject:
   - component: {fileID: 613438748}
   - component: {fileID: 613438747}
   - component: {fileID: 613438746}
-  - component: {fileID: 613438749}
   - component: {fileID: 613438750}
   m_Layer: 5
   m_Name: Piece Stock
@@ -2014,18 +2000,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 613438744}
   m_CullTransparentMesh: 1
---- !u!114 &613438749
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 613438744}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93d3e27fe19fe974c8ee77184165285e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &613438750
 MonoBehaviour:
   m_ObjectHideFlags: 0
