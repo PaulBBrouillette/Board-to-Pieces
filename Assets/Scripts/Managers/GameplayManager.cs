@@ -107,6 +107,7 @@ public class GameplayManager : MonoBehaviour {
     void Awake() => Instance = this;
 
     void Start() {
+        Application.targetFrameRate = 30;
         rand = new System.Random();
         // Should never be null, but for testing purposes 
         // just do sum slight like this

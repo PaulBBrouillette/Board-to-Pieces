@@ -18,9 +18,32 @@ MonoBehaviour:
   costMultiplier: 3.85
   mvRgMultiplier: 1
   healthMultiplier: 2.25
-  initMaxHealth: 70
+  shopDescription: 'Really long Really long Really long Really long Really long Really
+    long Really long Really long Really long Really long Really long Really long
+    Really long Really long Really long Really long Really long Really long Really
+    long Really long Really long Really long Really long Really long Really long
+    Really long Really long Really long Really long Really long Really long Really
+    long Really long Really long Really long Really long Really long Really long
+    Really long Really long Really long Really long Really long Really long Really
+    long Really long Really long Really long Really long Really long Really long
+    Really long Really long Really long Really long Really long Really long Really
+    long Really long Really long Really long Really long Really long Really long
+    Really long Really long Really long Really long Really long Really long Really
+    long Really long Really long Really long Really long Really long Really long
+    Really long Really long Really long Really long Really long Really long Really
+    long Really long Really long Really long Really long Really long Really long
+    Really long Really long Really long Really long Really long Really long Really
+    long Really long Really long '
+  initMaxHealth: 54
   moveRange: 14
   dice: 080000000800000008000000
   id: 
   rank: 2
+  hasInitCards: 0
   initCards: []
+  hasRewardCards: 0
+  rewardCardRound: 0
+  rewardCards: []
+  references:
+    version: 2
+    RefIds: []
