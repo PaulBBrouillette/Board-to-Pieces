@@ -8,6 +8,9 @@ public class BetweenScene : MonoBehaviour
     public int numPlayers = 2;
     public MapLayout mapLayout = MapLayout.Grouped;
     public MapSize mapSize = MapSize.Small;
+    public bool doLineBoil = true;
+    public int maxFps = 30;
+    public bool doVsync = true;
     public static BetweenScene Instance { get; private set; }
     void Awake() {
         if (Instance != null && Instance != this) {
