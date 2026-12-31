@@ -1,5 +1,3 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -12,7 +10,7 @@ public class Piece : MonoBehaviour {
     public int movesRemaining; // The amount of moves remaining for this piece for this turn
     public Tile currentTile;
     [SerializeReference, SubclassSelector]
-    public List<Card> imbuedCards = new List<Card>();
+    public List<CardInstance> imbuedCards = new List<CardInstance>();
 
     public void Initialize(PieceData data, Team team) {
         this.data = data;
@@ -22,10 +20,10 @@ public class Piece : MonoBehaviour {
 
     public void TickDownNormalImbuedCards() {
         for (int i = imbuedCards.Count - 1; i >= 0; i--) {
-            Card card = imbuedCards[i];
+            CardInstance card = imbuedCards[i];
             // Only tick down imbued card if it ticks, duh...
-            if (card.doesTicks) {
-                if (TickType.Normal == card.tickType) {
+            if (card.data.doesTicks) {
+                if (TickType.Normal == card.data.tickType) {
                     card.TickDownNormal();
                     if (card.turnDuration <= 0) {
                         RemoveImbuedCard(card);
@@ -37,9 +35,9 @@ public class Piece : MonoBehaviour {
 
     public void TickDownBattleImbuedCards() {
         for (int i = imbuedCards.Count - 1; i >= 0; i--) {
-            Card card = imbuedCards[i];
-            if (card.doesTicks) {
-                if (TickType.Battle == card.tickType) {
+            CardInstance card = imbuedCards[i];
+            if (card.data.doesTicks) {
+                if (TickType.Battle == card.data.tickType) {
                     card.TickDownBattle();
                     if (card.turnDuration <= 0) {
                         RemoveImbuedCard(card);
@@ -66,12 +64,12 @@ public class Piece : MonoBehaviour {
         movesRemaining = data.moveRange;
     }
 
-    public void AddImbuedCard(Card card) {
+    public void AddImbuedCard(CardInstance card) {
         imbuedCards.Add(card);
     }
 
-    public void RemoveImbuedCard(Card card) {
-        Debug.Log("REMOVED CARD " + card.cardName);
+    public void RemoveImbuedCard(CardInstance card) {
+        Debug.Log("REMOVED CARD " + card.data.cardName);
         imbuedCards.Remove(card);
     }
 
@@ -79,9 +77,9 @@ public class Piece : MonoBehaviour {
     public int getTotalMoveRange() {
         int totalMoves = movesRemaining;
 
-        foreach (Card card in imbuedCards) {
-            if (card.cardType == CardType.MoveRangeMod) {
-                totalMoves = (int)card.DoMovementCalc();
+        foreach (CardInstance card in imbuedCards) {
+            if (card.data.cardType == CardType.MoveRangeMod) {
+                totalMoves = (int)card.data.DoMovementCalc(this);
             }
         }
         return totalMoves;

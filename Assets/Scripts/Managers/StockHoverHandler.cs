@@ -86,13 +86,13 @@ public class StockHoverHandler : MonoBehaviour, IPointerEnterHandler, IPointerEx
     }
 
     string BuildEffectList(PieceData piece, string str) {
-        List<Card> imbuedCards = piece.initCards;
+        List<CardData> imbuedCards = piece.initCards;
         if (imbuedCards == null || imbuedCards.Count == 0) {
             return str;
         }
         else {
             str += "\n\nEffects:";
-            foreach (Card card in imbuedCards) {
+            foreach (CardData card in imbuedCards) {
                 if (card.cardName != null) {
                     str += "\n" + card.cardName;
                 }

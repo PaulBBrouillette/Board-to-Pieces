@@ -8,9 +8,9 @@ public class Player : MonoBehaviour {
     public Team team;
     public PlayerType type;
     [SerializeReference, SubclassSelector]
-    public List<Card> cardsInStock; // Purchased cards from the store
+    public List<CardData> cardsInStock; // Purchased cards from the store
     public List<PieceData> piecesInStock; // Purchased pieces from the store
-    public List<Card> imbuedCards; // Effects currently imbued on this player
+    public List<CardInstance> imbuedCards; // Effects currently imbued on this player
     public int ownedTiles;
 
     public void setTeam(Team team) {
@@ -49,11 +49,11 @@ public class Player : MonoBehaviour {
         piecesInStock.Remove(piece);
     }
 
-    public void AddCardToStock(Card card) {
+    public void AddCardToStock(CardData card) {
         cardsInStock.Add(card);
     }
 
-    public void RemoveCardFromStock(Card card) { 
+    public void RemoveCardFromStock(CardData card) { 
         cardsInStock.Remove(card);
     }
 

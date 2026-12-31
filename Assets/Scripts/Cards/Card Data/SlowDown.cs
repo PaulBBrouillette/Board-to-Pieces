@@ -1,7 +1,8 @@
-using System;
+using UnityEngine;
 
-[Serializable]
-public class SlowDown : Card {
+[CreateAssetMenu(menuName = "Cards/SlowDown")]
+public class SlowDown : CardData {
+    /*
     public override void Initialize() {
         cardType = CardType.MoveRangeMod;
         rank = Rank.One;
@@ -14,12 +15,22 @@ public class SlowDown : Card {
         cardName = "Slow Down";
         description = $"<color={GameColors.GetStringColor(TextColor.Yellow)}>Choose 1 piece</color> and reduce its <color={GameColors.GetStringColor(TextColor.Red)}>move range to 1</color> for <color={GameColors.GetStringColor(TextColor.Yellow)}>3 turns</color>.";
     }
+    */
 
     public override void PlayCard(Player owner, Player targetOwner, Piece targetPiece, Piece secondPiece, Tile targetTile, Tile secondTile) {
-        associatedPiece = targetPiece;
-        associatedPiece.AddImbuedCard(this);
+        Imbue(targetPiece);
     }
 
+    public override int DoMovementCalc(Piece piece) {
+        if (piece.data.moveRange != piece.movesRemaining) {
+            return 0;
+        }
+        else {
+            return 1;
+        }
+    }
+
+    /*
     public override int DoMovementCalc() {
         // If this piece's move range is different than the moves remaning (i.e. it has moved), then return 0. Else, they get 1 move
         if (associatedPiece.data.moveRange != associatedPiece.movesRemaining) {
@@ -29,4 +40,5 @@ public class SlowDown : Card {
             return 1;
         }
     }
+    */
 }

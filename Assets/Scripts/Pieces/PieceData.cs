@@ -19,9 +19,9 @@ public class PieceData : ScriptableObject {
     public Rank rank;
     public bool hasInitCards;
     [SerializeReference, SubclassSelector]
-    public List<Card> initCards;
+    public List<CardData> initCards;
     public bool hasRewardCards; // If true, then this piece will get a card(s) on every rewardCardRound turns
     public int rewardCardRound;
     [SerializeReference, SubclassSelector]
-    public List<Card> rewardCards;
+    public List<CardData> rewardCards;
 }

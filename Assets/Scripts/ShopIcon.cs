@@ -12,7 +12,7 @@ public class ShopIcon : MonoBehaviour {
     [SerializeField] private AnimationCurve swingaling;
     private Coroutine swingCoroutine;
     public PieceData pieceData;
-    public Card cardData;
+    public CardData cardData;
     public ShopIconType type;
 
     private void OnEnable() {

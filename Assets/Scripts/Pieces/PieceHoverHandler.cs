@@ -81,15 +81,15 @@ public class PieceHoverHandler : MonoBehaviour, IPointerEnterHandler, IPointerEx
     }
 
     string BuildEffectList(Piece piece, string str) {
-        List<Card> imbuedCards = piece.imbuedCards;
+        List<CardInstance> imbuedCards = piece.imbuedCards;
         if (imbuedCards == null || imbuedCards.Count == 0) {
             return str;
         }
         else {
             str += "\n\nEffects:";
-            foreach (Card card in imbuedCards) {
-                str += "\n" + card.cardName;
-                if (card.doesTicks) str += $"({card.turnDuration})";
+            foreach (CardInstance card in imbuedCards) {
+                str += "\n" + card.data.cardName;
+                if (card.data.doesTicks) str += $"({card.turnDuration})";
             }
             return str;
         }
@@ -106,7 +106,7 @@ public class PieceHoverHandler : MonoBehaviour, IPointerEnterHandler, IPointerEx
             low++;
             high += i;
         }
-        return str + $"\n\nDamage per die:{low}-{high}";
+        return str + $"\nDamage per die:{low}-{high}";
     }
 
     public void OnPointerEnter(PointerEventData eventData) {

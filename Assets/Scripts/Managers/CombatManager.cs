@@ -64,8 +64,8 @@ public class CombatManager : MonoBehaviour {
     }
 
     IEnumerator OpenBattle() {
-        ForEachCard(attacker, card => card.OnBattleStart(battle, attacker));
-        ForEachCard(defender, card => card.OnBattleStart(battle, defender));
+        ForEachCard(attacker, card => card.data.OnBattleStart(card, battle, attacker));
+        ForEachCard(defender, card => card.data.OnBattleStart(card, battle, defender));
         yield return ShowAnnouncements();
 
         resultText.text = "Press Space to roll!";
@@ -76,10 +76,10 @@ public class CombatManager : MonoBehaviour {
     IEnumerator ResolveRound() {
         battle.BeginRound();
 
-        ForEachCard(attacker, card => card.ContributeDieModifiers(battle, attacker));
-        ForEachCard(defender, card => card.ContributeDieModifiers(battle, defender));
-        ForEachCard(attacker, card => card.OnBeforeRoll(battle, attacker));
-        ForEachCard(defender, card => card.OnBeforeRoll(battle, defender));
+        ForEachCard(attacker, card => card.data.ContributeDieModifiers(card, battle, attacker));
+        ForEachCard(defender, card => card.data.ContributeDieModifiers(card, battle, defender));
+        ForEachCard(attacker, card => card.data.OnBeforeRoll(card, battle, attacker));
+        ForEachCard(defender, card => card.data.OnBeforeRoll(card, battle, defender));
 
         if (isSneakAttack && !battle.suppressSneakAttackBonus) {
             battle.AddDieEffect(attacker, new CardEffectData {
@@ -102,8 +102,8 @@ public class CombatManager : MonoBehaviour {
         yield return PlayDice(attacker, defender, atkDice, battle.DieEffects(attacker), dfdHealthTxt, dfdShaker);
         yield return PlayDice(defender, attacker, dfdDice, battle.DieEffects(defender), atkHealthTxt, atkShaker);
 
-        ForEachCard(attacker, card => card.OnAfterRound(battle, attacker));
-        ForEachCard(defender, card => card.OnAfterRound(battle, defender));
+        ForEachCard(attacker, card => card.data.OnAfterRound(card, battle, attacker));
+        ForEachCard(defender, card => card.data.OnAfterRound(card, battle, defender));
         yield return ShowAnnouncements();
         UpdateUI();
 
@@ -197,7 +197,7 @@ public class CombatManager : MonoBehaviour {
     bool OfferSave(Piece piece, HashSet<Piece> offeredSave) {
         if (!IsDying(piece) || offeredSave.Contains(piece)) return false;
         offeredSave.Add(piece);
-        ForEachCard(piece, card => card.OnWouldBeDestroyed(battle, piece));
+        ForEachCard(piece, card => card.data.OnWouldBeDestroyed(card, battle, piece));
         return true;
     }
 
@@ -214,7 +214,7 @@ public class CombatManager : MonoBehaviour {
     bool ConfirmDeath(Piece piece, HashSet<Piece> confirmed) {
         if (!IsDying(piece) || confirmed.Contains(piece)) return false;
         confirmed.Add(piece);
-        ForEachCard(piece, card => card.OnDestructionConfirmed(battle, piece));
+        ForEachCard(piece, card => card.data.OnDestructionConfirmed(card, battle, piece));
         return true;
     }
 
@@ -261,11 +261,11 @@ public class CombatManager : MonoBehaviour {
         Destroy(piece.gameObject);
     }
 
-    static void ForEachCard(Piece piece, Action<Card> action) {
+    static void ForEachCard(Piece piece, Action<CardInstance> action) {
         if (piece == null || piece.imbuedCards == null) return;
-        Card[] cards = piece.imbuedCards.ToArray();
+        CardInstance[] cards = piece.imbuedCards.ToArray();
         for (int i = 0; i < cards.Length; i++) {
-            Card card = cards[i];
+            CardInstance card = cards[i];
             if (card == null || !piece.imbuedCards.Contains(card)) continue;
             action(card);
         }

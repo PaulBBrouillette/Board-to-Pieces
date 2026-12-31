@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 
 [Serializable]
-public class HollowHand : Card
-{
+public class HollowHand : CardData {
+    /*
     public override void Initialize() {
         cardName = "Hollow Hand";
         cardType = CardType.Instant;
@@ -14,10 +14,11 @@ public class HollowHand : Card
         doesTicks = false;
         description = "Target a player and delete a random half of their stocked cards and pieces.";
     }
+    */
 
     public override void PlayCard(Player owner, Player targetOwner, Piece targetPiece, Piece secondPiece, Tile targetTile, Tile secondTile) {
         var rng = new Random();
-        List<Card> cards = targetOwner.cardsInStock;
+        List<CardData> cards = targetOwner.cardsInStock;
         List<PieceData> pieces = targetOwner.piecesInStock;
         int cCount = cards.Count;
         int pCount = pieces.Count;

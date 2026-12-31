@@ -1,9 +1,9 @@
 using System;
 using UnityEngine;
 
-[Serializable]
-public class Clapback : Card
-{
+[CreateAssetMenu(menuName = "Cards/Clapback")]
+public class Clapback : CardData {
+    /**
     public override void Initialize() {
         cardName = "Clapback";
         cardType = CardType.BattleEnd;
@@ -16,13 +16,13 @@ public class Clapback : Card
         turnDuration = 3;
         description = "Choose 1 piece. If it is destroyed, it first deals 5 damage to the other piece. Lasts 3 battles.";
     }
+    */
 
     public override void PlayCard(Player owner, Player targetOwner, Piece targetPiece, Piece secondPiece, Tile targetTile, Tile secondTile) {
-        associatedPiece = targetPiece;
-        associatedPiece.AddImbuedCard(this);
+        Imbue(targetPiece);
     }
 
-    public override void OnDestructionConfirmed(BattleContext ctx, Piece owner) {
+    public override void OnDestructionConfirmed(CardInstance card, BattleContext ctx, Piece owner) {
         int damage = Mathf.Max(1, Mathf.RoundToInt(effectAmount));
         ctx.QueueDamage(ctx.OpponentOf(owner), damage);
         ctx.Announce($"{cardName}: {damage} parting damage", Color.red, ctx.OpponentOf(owner));

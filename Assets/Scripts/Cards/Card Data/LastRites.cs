@@ -2,10 +2,10 @@ using System;
 using UnityEngine;
 
 [Serializable]
-public class LastRites : Card
+public class LastRites : CardData
 {
     public float healthThreshold = 0.10f;
-
+    /*
     public override void Initialize() {
         cardName = "Last Rites";
         cardType = CardType.BattleAfterRound;
@@ -19,13 +19,13 @@ public class LastRites : Card
         turnDuration = 3;
         description = "Choose 1 piece. After an exchange, if it is still alive and at 10% health or less, heal it to 50% and destroy the other piece. Consumed when it triggers. Otherwise lasts 3 battles.";
     }
+    */
 
     public override void PlayCard(Player owner, Player targetOwner, Piece targetPiece, Piece secondPiece, Tile targetTile, Tile secondTile) {
-        associatedPiece = targetPiece;
-        associatedPiece.AddImbuedCard(this);
+        Imbue(targetPiece);
     }
 
-    public override void OnAfterRound(BattleContext ctx, Piece owner) {
+    public override void OnAfterRound(CardInstance card, BattleContext ctx, Piece owner) {
         float fraction = ctx.HealthFraction(owner);
         if (fraction <= 0f || fraction > healthThreshold) return;
 
@@ -35,6 +35,6 @@ public class LastRites : Card
         ctx.Execute(ctx.OpponentOf(owner));
         ctx.EndBattle($"{cardName}");
         ctx.Announce($"{cardName}: healed, opponent executed", Color.yellow, owner);
-        owner.RemoveImbuedCard(this);
+        owner.RemoveImbuedCard(card);
     }
 }

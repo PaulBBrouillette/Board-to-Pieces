@@ -55,9 +55,8 @@ public class GameplayManager : MonoBehaviour {
     private PieceData selectedPieceToBuy;   // Which one the player clicked in the UI
     private int selectedPieceIndex; // Unique stock index for deletion
 
-    [SerializeReference, SubclassSelector]
-    public List<Card> availableCards = new List<Card>();
-    private Card selectedCardToBuy;
+    public List<CardData> availableCards = new List<CardData>();
+    private CardData selectedCardToBuy;
     private int selectedCardIndex;
 
     [Header("Combat References")]
@@ -107,7 +106,7 @@ public class GameplayManager : MonoBehaviour {
     void Awake() => Instance = this;
 
     void Start() {
-        Application.targetFrameRate = 30;
+        SetSettings();
         rand = new System.Random();
         // Should never be null, but for testing purposes 
         // just do sum slight like this
@@ -145,8 +144,6 @@ public class GameplayManager : MonoBehaviour {
         HandleCurrentPhase();
         UpdateUI();
     }
-
-    #region Phase Handling
 
     /// <summary>
     /// Handle the current phase
@@ -439,10 +436,6 @@ public class GameplayManager : MonoBehaviour {
         }
     }
 
-    #endregion
-
-    #region Piece Placement & Movement
-
     /// <summary>
     /// After the player picks a piece from their stock, allow them to place it
     /// </summary>
@@ -461,7 +454,7 @@ public class GameplayManager : MonoBehaviour {
     /// <summary>
     /// After the player picks a card from their stock, allow them to play it
     /// </summary>
-    public void ChooseCardToPlace(Card p, int index) {
+    public void ChooseCardToPlace(CardData p, int index) {
         ToggleStockContent(false);
         DisableMainButtons();
         selectedCardToBuy = p;
@@ -521,8 +514,7 @@ public class GameplayManager : MonoBehaviour {
         // Init imbued cards
         Debug.Log("Init card");
         if (p.data.hasInitCards && p.data.initCards != null && p.data.initCards.Count > 0) {
-            foreach (Card card in p.data.initCards) {
-                card.Initialize(); 
+            foreach (CardData card in p.data.initCards) {
                 card.PlayCard(currentPlayerScript, null, p, null, null, null);
             }
         }
@@ -877,10 +869,6 @@ public class GameplayManager : MonoBehaviour {
         }
     }
 
-    #endregion
-
-    #region Combat
-
     /// <summary>
     /// Change the team of a tile when a piece of a differing team moves onto it
     /// </summary>
@@ -897,10 +885,6 @@ public class GameplayManager : MonoBehaviour {
         capturingPlayer.AddMoney(1);
         tile.setTeam(piece.team);
     }
-
-    #endregion
-
-    #region Initialization & Utility
 
     /// <summary>
     /// Gives game control to the next player in line
@@ -1065,7 +1049,7 @@ public class GameplayManager : MonoBehaviour {
             }
         }
         if (currentPlayerScript.cardsInStock != null) {
-            foreach (Card card in currentPlayerScript.cardsInStock) {
+            foreach (CardData card in currentPlayerScript.cardsInStock) {
                 GameObject newItem = Instantiate(CardDisplayPrefab);
                 CardDisplay cardDisplay = newItem.GetComponent<CardDisplay>();
                 if (cardDisplay != null) {
@@ -1093,7 +1077,7 @@ public class GameplayManager : MonoBehaviour {
                 if (p.data.hasRewardCards) {
                     if (currentRound % p.data.rewardCardRound == 0) {
                         Player player = GetPlayerFromTeam(p.team);
-                        foreach (Card d in p.data.rewardCards) {
+                        foreach (CardData d in p.data.rewardCards) {
                             player.AddCardToStock(d);
                             Debug.Log($"Gave {player} a {d.cardName} reward card because round is {currentRound}");
                         }
@@ -1334,10 +1318,6 @@ public class GameplayManager : MonoBehaviour {
         pieceStockObject.GetComponent<SlideStock>().Toggle(toggle);
     }
 
-    #endregion
-
-    #region Shop
-
     /// <summary>
     /// Instantiate buttons, as well as set prices for items based on basePrice
     /// </summary>
@@ -1362,8 +1342,8 @@ public class GameplayManager : MonoBehaviour {
         }
         
         // Cards
-        foreach (Card card in availableCards) {
-            card.Initialize();
+        foreach (CardData card in availableCards) {
+            //card.Initialize();
 
             ShopIcon icon = Instantiate(shopIcon);
             icon.type = ShopIconType.Card;
@@ -1372,7 +1352,7 @@ public class GameplayManager : MonoBehaviour {
             if (card.shopIcon != null) {
                 icon.GetComponent<Image>().sprite = card.shopIcon;
             }
-            card.cost = Mathf.CeilToInt(card.costMultiplier * basePrice);
+            //card.cost = Mathf.CeilToInt(card.costMultiplier * basePrice);
             Button buttonComponent = icon.GetComponent<Button>();
             if (buttonComponent != null) {
                 buttonComponent.onClick.AddListener(() => BuyItemFromShop(card));
@@ -1485,20 +1465,19 @@ public class GameplayManager : MonoBehaviour {
         }
         else {
             Debug.Log("Card");
-            selectedCardToBuy = (Card)data;
-            int cost = selectedCardToBuy.cost;
+            selectedCardToBuy = (CardData)data;
+            int cost = selectedCardToBuy.GetCost();
             if (currentPlayerScript.money - cost < 0) {
                 Debug.Log("Not enough moolah!");
                 return;
             }
             currentPlayerScript.money -= cost;
-            Debug.Log($"Selected {selectedCardToBuy.cardName} for ${selectedCardToBuy.cost}");
+            Debug.Log($"Selected {selectedCardToBuy.cardName} for ${selectedCardToBuy.GetCost()}");
             currentPlayerScript.AddCardToStock(selectedCardToBuy);
             GameObject newItem = Instantiate(CardDisplayPrefab);
             CardDisplay pc = newItem.GetComponent<CardDisplay>();
             if (pc != null) {
                 pc.Initialize(selectedCardToBuy);
-                
             }
             newItem.transform.SetParent(playerCardStockContent, false);
         }
@@ -1559,5 +1538,9 @@ public class GameplayManager : MonoBehaviour {
         }
         return null;
     }
-    #endregion
+
+    void SetSettings() {
+        if (BetweenScene.Instance == null) return;
+        Application.targetFrameRate = 60;
+    }
 }

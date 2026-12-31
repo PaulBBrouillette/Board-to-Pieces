@@ -25,33 +25,10 @@ MonoBehaviour:
   id: 
   rank: 0
   hasInitCards: 1
-  initCards:
-  - rid: 2022795172245405696
+  initCards: []
   hasRewardCards: 0
   rewardCardRound: 0
   rewardCards: []
   references:
     version: 2
-    RefIds:
-    - rid: 2022795172245405696
-      type: {class: Clapback, ns: , asm: Assembly-CSharp}
-      data:
-        cardName: Clapback
-        targetType: 0
-        cardType: 4
-        tickType: 1
-        turnDuration: 3
-        doesTicks: 1
-        id: 
-        shopIcon: {fileID: 0}
-        cost: 0
-        costMultiplier: 2.4
-        effectAmount: 5
-        rank: 1
-        description: Choose 1 piece. If it is destroyed, it first deals 5 damage
-          to the other piece. Lasts 3 battles.
-        associatedPiece: {fileID: 0}
-        associatedTile: {fileID: 0}
-        associatedPlayer: {fileID: 0}
-        associatedTeam: 0
-        code: 
+    RefIds: []

@@ -1,9 +1,9 @@
 using UnityEngine;
-using System;
 
-[Serializable]
-public class Refresher2 : Card {
+[CreateAssetMenu(menuName = "Cards/Refresher 2")]
+public class Refresher2 : CardData {
     
+    /*
     public override void Initialize() {
         cardType = CardType.Instant;
         rank = Rank.Two;
@@ -13,9 +13,10 @@ public class Refresher2 : Card {
         cardName = "Refresher2";
         description = $"<color={GameColors.GetStringColor(TextColor.Yellow)}>Choose 2 pieces</color> and restore <color={GameColors.GetStringColor(TextColor.Green)}>55% of their max health</color>. Can cause current health to become larger than max health.";
     }
+    */
 
     public override void PlayCard(Player owner, Player targetOwner, Piece targetPiece, Piece secondPiece, Tile targetTile, Tile secondTile) {
         targetPiece.currentHealth += Mathf.CeilToInt(targetPiece.data.initMaxHealth * effectAmount);
-        secondPiece.currentHealth += Mathf.CeilToInt(targetPiece.data.initMaxHealth * effectAmount);
+        secondPiece.currentHealth += Mathf.CeilToInt(secondPiece.data.initMaxHealth * effectAmount);
     }
 }

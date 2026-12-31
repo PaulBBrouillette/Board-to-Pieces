@@ -75,7 +75,7 @@ public class ShopIconHoverHandler : MonoBehaviour, IPointerEnterHandler, IPointe
         }
         else if (icon.type == ShopIconType.Card) {
             s = icon.cardData.cardName;
-            s += $"\nPrice: {icon.cardData.cost}";
+            s += $"\nPrice: {icon.cardData.GetCost()}";
             s += $"\n\n{icon.cardData.description}";
         }
             return s;

@@ -2,8 +2,8 @@ using System;
 using UnityEngine;
 
 [Serializable]
-public class CorneredAnimal : Card
-{
+public class CorneredAnimal : CardData {
+    /**
     public override void Initialize() {
         cardName = "Cornered Animal";
         targetType = TargetType.Piece;
@@ -15,13 +15,13 @@ public class CorneredAnimal : Card
         turnDuration = 3;
         description = "Select 1 piece and if it is sneak attacked, negate the attacker's bonus damage and lash back with 1.5x damage per die. Lasts 3 battles.";
     }
+    */
 
     public override void PlayCard(Player owner, Player targetOwner, Piece targetPiece, Piece secondPiece, Tile targetTile, Tile secondTile) {
-        associatedPiece = targetPiece;
-        associatedPiece.AddImbuedCard(this);
+        Imbue(targetPiece);
     }
 
-    public override void OnBeforeRoll(BattleContext ctx, Piece owner) {
+    public override void OnBeforeRoll(CardInstance card, BattleContext ctx, Piece owner) {
         if (!ctx.isSneakAttack || owner != ctx.defender) return;
 
         ctx.suppressSneakAttackBonus = true;
