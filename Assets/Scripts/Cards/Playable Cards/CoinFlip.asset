@@ -12,16 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 040653fc330e4ba4eba89fa7d8fc4b27, type: 3}
   m_Name: CoinFlip
   m_EditorClassIdentifier: 
-  cardName: 
+  cardName: Coin Flip
   id: 
   code: 
-  description: Sample text
-  shopIcon: {fileID: 0}
+  description: Flip your shit son
+  shopIcon: {fileID: 21300000, guid: d7a541fe224f6be4bbdcb98343986c89, type: 3}
   targetType: 0
-  cardType: 0
-  tickType: 0
+  cardType: 3
+  tickType: 1
   doesTicks: 1
-  baseTurnDuration: -1
+  baseTurnDuration: 3
   effectAmount: 0
   rank: 0
-  costMultiplier: 0
+  costMultiplier: 1.9

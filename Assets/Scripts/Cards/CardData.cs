@@ -10,6 +10,7 @@ public enum CardType {
     BattleEnd, // A piece would be destroyed, or that destruction was not cancelled.
     BattleStart, // Once, when the battle opens.
     BattleAfterRound, // After both sides have dealt their damage for this exchange.
+    MiscImbue, // Misc imbued card used for a purpose not detailed above
 }
 
 public abstract class CardData : ScriptableObject {
@@ -27,6 +28,7 @@ public abstract class CardData : ScriptableObject {
     public bool doesTicks = true;
     public int baseTurnDuration = -1;
     public float effectAmount;
+    public bool doesDurationEndAction; // If the card's duration runs out, it does an action
 
     [Header("Shop")]
     public Rank rank;
@@ -59,6 +61,12 @@ public abstract class CardData : ScriptableObject {
         return 0;
     }
 
+    // When this card's turn duration is done, do something. 
+    // Sacrifice, for example, does an action when its duration runs out
+    public virtual void OnImbueEndAction(CardInstance card) {
+
+    }
+
     public virtual void OnBattleStart(CardInstance card, BattleContext ctx, Piece owner) { }
     public virtual void OnBeforeRoll(CardInstance card, BattleContext ctx, Piece owner) { }
     public virtual void OnAfterRound(CardInstance card, BattleContext ctx, Piece owner) { }
@@ -89,10 +97,14 @@ public class CardInstance {
     }
 
     public void TickDownNormal() {
-        if (data.doesTicks && data.tickType == TickType.Normal) turnDuration--;
+        if (data.doesTicks && data.tickType == TickType.Normal) {
+            turnDuration--;
+        }
     }
 
     public void TickDownBattle() {
-        if (data.doesTicks && data.tickType == TickType.Battle) turnDuration--;
+        if (data.doesTicks && data.tickType == TickType.Battle) {
+            turnDuration--;
+        }
     }
 }

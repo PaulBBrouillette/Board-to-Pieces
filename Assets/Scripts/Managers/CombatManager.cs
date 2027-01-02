@@ -257,8 +257,7 @@ public class CombatManager : MonoBehaviour {
 
     void RemovePiece(Piece piece) {
         Debug.Log($"{piece.data.pieceName} was destroyed");
-        GameplayManager.Instance.piecesOnBoard.Remove(piece);
-        Destroy(piece.gameObject);
+        piece.DestroyPiece();
     }
 
     static void ForEachCard(Piece piece, Action<CardInstance> action) {

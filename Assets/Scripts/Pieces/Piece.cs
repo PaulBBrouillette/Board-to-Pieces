@@ -22,12 +22,13 @@ public class Piece : MonoBehaviour {
         for (int i = imbuedCards.Count - 1; i >= 0; i--) {
             CardInstance card = imbuedCards[i];
             // Only tick down imbued card if it ticks, duh...
-            if (card.data.doesTicks) {
-                if (TickType.Normal == card.data.tickType) {
-                    card.TickDownNormal();
-                    if (card.turnDuration <= 0) {
-                        RemoveImbuedCard(card);
+            if (card.data.doesTicks && TickType.Normal == card.data.tickType) {
+                card.TickDownNormal();
+                if (card.turnDuration <= 0) {
+                    if (card.data.doesDurationEndAction) {
+                        card.data.OnImbueEndAction(card);
                     }
+                    RemoveImbuedCard(card);
                 }
             }
         }
@@ -36,12 +37,13 @@ public class Piece : MonoBehaviour {
     public void TickDownBattleImbuedCards() {
         for (int i = imbuedCards.Count - 1; i >= 0; i--) {
             CardInstance card = imbuedCards[i];
-            if (card.data.doesTicks) {
-                if (TickType.Battle == card.data.tickType) {
-                    card.TickDownBattle();
-                    if (card.turnDuration <= 0) {
-                        RemoveImbuedCard(card);
+            if (card.data.doesTicks && TickType.Battle == card.data.tickType) {
+                card.TickDownBattle();
+                if (card.turnDuration <= 0) {
+                    if (card.data.doesDurationEndAction) {
+                        card.data.OnImbueEndAction(card);
                     }
+                    RemoveImbuedCard(card);
                 }
             }
         }
@@ -100,5 +102,11 @@ public class Piece : MonoBehaviour {
         }
 
         return total;
+    }
+
+    // Destroy the piece and remove any reference to it
+    public void DestroyPiece() {
+        GameplayManager.Instance.piecesOnBoard.Remove(this);
+        Destroy(this.gameObject);
     }
 }

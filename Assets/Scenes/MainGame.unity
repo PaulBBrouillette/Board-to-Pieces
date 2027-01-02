@@ -630,6 +630,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 11aeb9bcc879e564ea643b0d65a87555, type: 2}
   - {fileID: 11400000, guid: 04344063f7626b24d9f6bf224f1105e3, type: 2}
   - {fileID: 11400000, guid: 23434aed987462d44b6d0da76ec62be8, type: 2}
+  - {fileID: 11400000, guid: 45fa5b8d7f3aecb438cd2a650d1b8ceb, type: 2}
   attackerIcon: {fileID: 1856973505}
   defenderIcon: {fileID: 734749350}
   attackerPlayer: {fileID: 0}

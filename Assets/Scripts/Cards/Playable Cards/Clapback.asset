@@ -23,5 +23,6 @@ MonoBehaviour:
   doesTicks: 1
   baseTurnDuration: 3
   effectAmount: 2
+  doesDurationEndAction: 0
   rank: 1
   costMultiplier: 2.4
